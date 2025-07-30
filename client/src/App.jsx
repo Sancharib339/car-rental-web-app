@@ -1,0 +1,54 @@
+import React, { useState } from 'react';
+import Navbar from "./components/Navbar";
+import { Route, Routes, useLocation } from 'react-router-dom';
+import Home from './pages/Home'
+import CarDetails from './pages/CarDetails'
+import Cars from './pages/Cars'
+import MyBookings from './pages/MyBookings';
+import Footer from './components/Footer';
+import Layout from './pages/owner/Layout';
+import Dashboard from './pages/owner/Dashboard';
+import AddCar from './pages/owner/AddCar';
+import ManageCars from './pages/owner/ManageCars';
+import ManageBookings from './pages/owner/ManageBookings';
+import Login from './components/Login';
+
+
+
+
+const App = () => {
+  const [showLogin, setShowlogin] = useState(false);
+  const pathname = useLocation().pathname;
+
+  // ❗ hide Navbar if on any route that starts with "/owner"
+  const isOwnerPath = pathname.startsWith('/owner');
+
+  return (
+    <>
+    {showLogin && <Login setShowlogin={setShowlogin}/>}
+    
+      {!isOwnerPath && <Navbar setShowlogin={setShowlogin} />}
+
+      <Routes>
+        <Route path="/" element ={<Home />}/>
+        <Route path ="/Home" element = {<Home/>}/>
+        <Route path ='/car-details/:id' element = {<CarDetails/>}/>
+        <Route path = '/cars' element = {<Cars/>}/>
+        <Route path ='/my-bookings' element = {<MyBookings/>}/>
+        <Route path='/owner' element={<Layout />}>
+        <Route index element = {<Dashboard />} />
+        <Route path = "add-car" element={<AddCar />} />
+        <Route path = "manage-cars" element={<ManageCars />} />
+        <Route path = "manage-bookings" element={<ManageBookings />} />
+
+        </Route>
+        </Routes>
+
+      {/* Just for demo, this shows current path */}
+      {!isOwnerPath && <Footer />}
+      
+    </>
+  );
+};
+
+export default App;
