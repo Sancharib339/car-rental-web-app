@@ -1,17 +1,32 @@
 import React, { useState } from 'react'
-import { dummyUserData, ownerMenuLinks, assets } from '../../assets/assets'
+import {  ownerMenuLinks, assets } from '../../assets/assets'
 import { NavLink, useLocation } from 'react-router-dom'
+import { useAppContext } from '../../context/AppContext'
 
 const Sidebar = () => {
 
-  const user = dummyUserData;
+  const {user, axios, fetchUser} = useAppContext()
   const location = useLocation()
   const [image, setImage] = useState('')
 
   const updateImage = async () => {
-    user.image = URL.createObjectURL(image)
-    setImage('')
+    try{
+      const formData = new FormData()
+      formData.append('image', image)
+
+      const { data } = await axios.post('/api/owner/update-image', formData)
+
+      if(data.success){
+        fetchUser()
+        toast.success(data.message)
+        setImage('')
+      }else{
+        toast.error(data.message)
+      }
+    }catch(error) {
+       toast.error(error.message)
   }
+}
 
   return (
     <div className='relative min-h-screen md:flex flex-col items-center pt-8 max-w-13
@@ -38,8 +53,7 @@ const Sidebar = () => {
       {image && (
         <button onClick={updateImage} className='absolute top-0 right-0 flex p-2 gap-1 bg-primary/10
         text-primary cursor-pointer'>
-          Save <img src={assets.check_icon} width={13} alt="check icon" />
-        </button>
+          Save <img src={assets.check_icon} width={13} alt=" " /></button>
       )}
 
       <p className='mt-2 text-base max-md:hidden'>{user?.name}</p>

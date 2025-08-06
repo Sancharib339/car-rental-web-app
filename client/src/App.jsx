@@ -12,12 +12,14 @@ import AddCar from './pages/owner/AddCar';
 import ManageCars from './pages/owner/ManageCars';
 import ManageBookings from './pages/owner/ManageBookings';
 import Login from './components/Login';
+import { Toaster } from 'react-hot-toast';
+import { useAppContext } from './context/AppContext';
 
 
 
 
 const App = () => {
-  const [showLogin, setShowlogin] = useState(false);
+  const { showLogin } = useAppContext()
   const pathname = useLocation().pathname;
 
   // ❗ hide Navbar if on any route that starts with "/owner"
@@ -25,9 +27,10 @@ const App = () => {
 
   return (
     <>
-    {showLogin && <Login setShowlogin={setShowlogin}/>}
+    <Toaster />
+    {showLogin && <Login/>}
     
-      {!isOwnerPath && <Navbar setShowlogin={setShowlogin} />}
+      {!isOwnerPath && <Navbar/>}
 
       <Routes>
         <Route path="/" element ={<Home />}/>
